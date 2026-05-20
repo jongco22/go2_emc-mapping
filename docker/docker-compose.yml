@@ -1,0 +1,50 @@
+services:
+  emc_mapping:
+    container_name: emc_mapping
+    image: ${IMAGE_NAME:-elevation_mapping_cupy:orin-humble}
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile
+    working_dir: /workspace
+    stdin_open: true
+    tty: true
+    privileged: true
+    network_mode: host
+    cap_add:
+      - SYS_NICE
+    ulimits:
+      rtprio: 99
+    gpus: all
+    environment:
+      QT_X11_NO_MITSHM: "1"
+      XAUTHORITY: /tmp/.docker.xauth
+      DISPLAY: ${DISPLAY}
+      COLCON_TRACE: ${COLCON_TRACE:-}
+    volumes:
+      - type: bind
+        source: /tmp/.X11-unix
+        target: /tmp/.X11-unix
+      - type: bind
+        source: /tmp/.docker.xauth
+        target: /tmp/.docker.xauth
+        bind:
+          create_host_path: true
+      - type: bind
+        source: ../workspace
+        target: /workspace
+        bind:
+          create_host_path: true
+      - type: bind
+        source: ./.docker_shell_rc
+        target: /tmp/.docker_shell_rc
+        read_only: true
+    ipc: host
+    pid: host
+    command: ["tail", "-f", "/dev/null"]
+    runtime: nvidia
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              capabilities: [gpu]

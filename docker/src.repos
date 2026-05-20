@@ -1,0 +1,20 @@
+repositories:
+  ros2_numpy:
+    type: git
+    url: https://github.com/Box-Robotics/ros2_numpy.git
+    version: humble
+  tf_transformations:
+    type: git
+    url: https://github.com/DLu/tf_transformations.git
+  filters:
+    type: git
+    url: https://github.com/ros/filters.git
+    version: ros2
+  navigation2:
+    type: git
+    url: https://github.com/ros-planning/navigation2.git
+    version: humble
+  grid_map:
+    type: git
+    url: https://github.com/ANYbotics/grid_map.git
+    version: humble
