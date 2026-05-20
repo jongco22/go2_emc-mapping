@@ -1,0 +1,7 @@
+image: slope_costmap.pgm
+mode: raw
+resolution: 0.100000001
+origin: [-25.7164545, -22.6648437, 0.0]
+negate: 0
+occupied_thresh: 0.65
+free_thresh: 0.196
